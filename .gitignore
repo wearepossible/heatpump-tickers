@@ -1,0 +1,10 @@
+# Full-size originals from Climate Visuals stay out of git: some are
+# "no onward distribution", and they are too heavy for the web anyway.
+# Only the resized copies in img/web/ are committed.
+img/*.jpg
+
+# macOS
+.DS_Store
+
+# Internal design notes stay out of the public repo
+docs/

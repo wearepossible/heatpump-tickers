@@ -1,0 +1,1079 @@
+/*
+ * style.css
+ *
+ * Two visual layers:
+ *   - The page itself uses Possible's colours, Poppins and spacing, taken
+ *     from the sibling microsites (carfreestories, schoolstreets,
+ *     parklet-plotter, parkingaction, streettrees).
+ *   - The "interface" parts (progress bars, status lines, error boxes) are
+ *     styled after Windows 95: grey chrome, bevelled edges, a pixel font,
+ *     with Possible purple in place of Windows blue.
+ *
+ * See the Decisions section of docs/design.md for the contrast ratios
+ * behind the colour rules.
+ *
+ * Sections:
+ *   1. Design tokens (CSS variables)
+ *   2. Fonts
+ *   3. Base and typography
+ *   4. Accessibility helpers (skip link, focus, visually hidden)
+ *   5. Layout: sections and colour bands
+ *   6. Windows 95 parts: window, title bar, buttons, bevels, media player
+ *   7. Progress bars
+ *   8. Status lines, payoff
+ *   9. Error log (section 3)
+ *  10. Big figures, photos, credits
+ *  11. Reduced motion
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Design tokens                                                   */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Possible's colours.
+   * --colour-highlight is only 3.4:1 on white, so use it for headings and
+   * large or bold text (24px+, or 19px+ bold) only, never small text.
+   * Small links use --colour-link (6.0:1 on white).
+   * --colour-decorative is 2.0:1 on white, but purple text on it is 7.4:1,
+   * so it works as a background behind purple text. */
+  --colour-highlight: #ea5688;
+  --colour-link: #bf0978;
+  --colour-text: #321d49; /* 14.9:1 on white */
+  --colour-decorative: #64c4de;
+  --colour-background: #ffffff;
+
+  /* Pale tints for colour bands. Blue is the schoolstreets tint; pink is
+   * the same idea applied to --colour-highlight. Purple text passes on
+   * both (over 13:1). */
+  --colour-tint-blue: #f3fafc;
+  --colour-tint-pink: #fdeef3;
+
+  /* Windows 95 greys. Purple text on --win-face is 8.2:1. */
+  --win-face: #c0c0c0;   /* window and button surface */
+  --win-light: #ffffff;  /* top-left highlight of a bevel */
+  --win-shade: #808080;  /* bottom-right inner shadow of a bevel */
+  --win-dark: #0a0a0a;   /* bottom-right outer shadow of a bevel */
+  --win-field: #ffffff;  /* inside of sunken areas */
+
+  /* Title bar: Possible purple fading to a lighter purple, in place of
+   * Windows blue. White text is 14.9:1 at the dark end, 7.5:1 at the
+   * light end. */
+  --win-title-start: #321d49;
+  --win-title-end: #6b4a8e;
+
+  /* Type */
+  --font-family: 'Poppins', system-ui, sans-serif;
+  --font-interface: 'WIN95FA', 'MS Sans Serif', Tahoma, system-ui, sans-serif;
+  --weight-regular: 500; /* siblings load 500 as their lightest weight */
+  --weight-bold: 700;
+  --weight-extra: 800;
+  --weight-black: 900;
+
+  /* Spacing scale. 8–48 come from the sibling sites; 64 and 96 were added
+   * for the design pass, to give sections more room. */
+  --space-xs: 8px;
+  --space-s: 16px;
+  --space-m: 20px;
+  --space-l: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  /* Width of a readable line of text */
+  --content-width: 65ch;
+
+  /* Minimum size for anything clickable (WCAG 2.5.8) */
+  --target-size: 24px;
+
+  /* Progress bar blocks: each block is this wide, plus the gap. ticker.js
+   * reads these to work out how many blocks fit, so keep them in px. */
+  --bar-block: 12px;
+  --bar-gap: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Fonts                                                           */
+/* ------------------------------------------------------------------ */
+
+/* The Windows 95-style interface font (WIN95FA) is defined in
+ * fonts/win95fa.css, loaded before this file. */
+
+/* ------------------------------------------------------------------ */
+/* 3. Base and typography                                             */
+/* ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--weight-regular);
+  font-size: 1.0625rem; /* 17px: a touch larger for phone reading */
+  line-height: 1.6;
+  color: var(--colour-text);
+  background: var(--colour-background);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  margin: 0 0 var(--space-m);
+}
+
+/* 400% and weight 900, as on the sibling sites. Smaller on narrow
+ * screens so a short headline doesn't break mid-word. */
+h1 {
+  font-size: 400%;
+  font-weight: var(--weight-black);
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 250%;
+  }
+}
+
+/* Section headings are large enough for the highlight colour */
+h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: var(--weight-black);
+  color: var(--colour-highlight);
+}
+
+h3 {
+  font-size: 1.375rem;
+  font-weight: var(--weight-bold);
+}
+
+p {
+  margin: 0 0 var(--space-s);
+}
+
+/* An intro paragraph under a section heading */
+.lede {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-l);
+}
+
+a {
+  color: var(--colour-link);
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Accessibility helpers                                           */
+/* ------------------------------------------------------------------ */
+
+/* Hides content visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: hidden until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: 10;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--colour-background);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* A clear focus outline on everything that can take focus */
+:focus-visible {
+  outline: 3px solid var(--colour-text);
+  outline-offset: 3px;
+}
+
+/* On the dark band, the outline needs to be light to be seen */
+.band--dark :focus-visible {
+  outline-color: var(--colour-background);
+}
+
+/* Interactive elements meet the minimum target size */
+a,
+button,
+summary {
+  min-height: var(--target-size);
+  min-width: var(--target-size);
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Layout: sections and colour bands                               */
+/* ------------------------------------------------------------------ */
+
+/* Each section is a full-width band. Its content keeps to a readable
+ * width, centred: the side padding grows to fill any space beyond
+ * --content-width, but never drops below --space-m on small screens. */
+.section {
+  padding: var(--space-3xl) max(var(--space-m), (100% - var(--content-width)) / 2);
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+  }
+}
+
+/* Sections with photos or windows side by side get a wider measure */
+.section--wide {
+  padding-left: max(var(--space-m), (100% - 72rem) / 2);
+  padding-right: max(var(--space-m), (100% - 72rem) / 2);
+}
+
+/* The first screen fills the viewport so it works on its own */
+.section--first {
+  min-height: 100vh;
+  min-height: 100svh; /* ignores the phone's collapsing address bar */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* First screen: headline and text lines centred. The windows aren't
+ * affected, so their contents stay left-aligned as on Windows 95. */
+.section--first > h1,
+.section--first > p {
+  text-align: center;
+}
+
+/* Colour bands. Each sets its own background; text stays purple unless
+ * noted. */
+
+/* The "desktop": the same pale pink tint as .band--pink. Purple text on it
+ * is 13.3:1. The dark outer bevel of each grey window is 17.6:1 against it,
+ * so the windows' edges stay clear. */
+.band--desktop {
+  /* A near-white fade over the top of the photo, behind the headline and
+   * intro, so they pass contrast whatever the sky looks like. It must
+   * stay at least this opaque: the pink headline needs 3:1. The fade
+   * clears by the progress window, which has its own grey surface. */
+  --wallpaper-fade: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.94) 0,
+    rgb(255 255 255 / 0.94) 22rem,
+    rgb(255 255 255 / 0) 34rem
+  );
+
+  /* Photo of a green hill under a blue sky, as a desktop wallpaper.
+   * The pale pink shows while it loads, or if it fails.
+   * It's the full-size Unsplash original (4386px wide, about 940 KB),
+   * not a smaller copy. "cover" scales the photo to fill the band, and on
+   * a tall phone screen that means scaling it to the band's height, so
+   * the photo ends up around 1700px wide even there. A smaller copy for
+   * phones would look blurry. */
+  background:
+    var(--wallpaper-fade),
+    url("img/web/hill.jpg") center / cover no-repeat,
+    var(--colour-tint-pink);
+}
+
+/* The headline in the highlight pink: 3.0:1 on the pale pink, which only
+ * just passes, and only because the h1 is large and black weight. */
+.band--desktop h1 {
+  color: var(--colour-highlight);
+}
+
+.band--pink {
+  background: var(--colour-tint-pink);
+}
+
+/* Possible's light blue, behind the error log (section 3), in the spirit
+ * of the teal Windows desktop. Purple text on it is 7.4:1 and the dark
+ * outer bevel of each grey window is 9.9:1. The pink highlight is only
+ * 1.7:1, so headings here are purple instead. */
+.band--sky {
+  background: var(--colour-decorative);
+}
+
+.band--sky h2 {
+  color: var(--colour-text);
+}
+
+.band--blue {
+  background: var(--colour-tint-blue);
+}
+
+/* Dark purple band. White text is 14.9:1; pink headings are 4.4:1, which
+ * passes for large text only. */
+.band--dark {
+  background: var(--colour-text);
+  color: var(--colour-background);
+}
+
+.band--dark a {
+  color: var(--colour-background);
+}
+
+/* Two columns on wide screens (text beside a photo or window); one
+ * column on phones. */
+.split {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Top-align when one column is much taller, as in the error log */
+.split--top {
+  align-items: start;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Windows 95 parts                                                */
+/* ------------------------------------------------------------------ */
+
+/* Bevels are drawn with layered inset shadows, so they add no size and
+ * scale crisply. "Raised" looks like it sticks out; "sunken" looks
+ * pressed in. */
+.window,
+.win-button {
+  box-shadow:
+    inset -1px -1px var(--win-dark),
+    inset 1px 1px var(--win-light),
+    inset -2px -2px var(--win-shade),
+    inset 2px 2px #dfdfdf;
+}
+
+/* A window: grey face, bevelled edge, title bar on top. */
+.window {
+  background: var(--win-face);
+  color: var(--colour-text);
+  padding: 3px; /* room for the bevel */
+  font-family: var(--font-interface);
+  font-size: 1.25rem; /* the pixel font runs small; 20px reads like 16px */
+  line-height: 1.4;
+  margin: 0 0 var(--space-l);
+  /* Hard, slightly offset shadow so windows lift off the coloured bands */
+  filter: drop-shadow(4px 4px 0 rgba(50, 29, 73, 0.35));
+}
+
+.window__titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: 3px 3px 3px 6px;
+  background: linear-gradient(90deg, var(--win-title-start), var(--win-title-end));
+  color: var(--win-light);
+}
+
+.window__title {
+  margin: 0;
+  font-family: var(--font-interface);
+  font-size: 1.125rem;
+  font-weight: 400; /* the pixel font has one weight */
+  line-height: 1.4;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The little "×" in the corner, and the media player's three window
+ * buttons. Decorative only (aria-hidden in the HTML) and not focusable:
+ * they do nothing. */
+.window__close,
+.window__control {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  background: var(--win-face);
+  color: var(--colour-text);
+  font-size: 1rem;
+  line-height: 1;
+  box-shadow:
+    inset -1px -1px var(--win-dark),
+    inset 1px 1px var(--win-light),
+    inset -2px -2px var(--win-shade),
+    inset 2px 2px #dfdfdf;
+}
+
+.window__body {
+  padding: var(--space-m);
+}
+
+.window__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Sunken area, like a text field or the inside of a progress bar */
+.sunken {
+  background: var(--win-field);
+  box-shadow:
+    inset -1px -1px var(--win-light),
+    inset 1px 1px var(--win-shade),
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px var(--win-dark);
+}
+
+/* A Windows 95 push button. Used for the "Details" controls (<summary>)
+ * in the section 3 error boxes. */
+.win-button {
+  /* Clear the browser's own <button> border and margin, which would add a
+   * second, thicker bevel on top of the box-shadow one. */
+  border: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  min-height: 30px;
+  padding: 4px var(--space-s);
+  background: var(--win-face);
+  color: var(--colour-text);
+  font-family: var(--font-interface);
+  font-size: 1.125rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Section 6 columns (share, then video): centred in the section, the
+ * same width as the media player, contents left-aligned */
+.section-column {
+  max-width: 800px;
+  margin-inline: auto;
+}
+.section-column + .section-column {
+  margin-top: var(--space-xl);
+}
+
+/* Share row: Windows 95 buttons in a wrapping row (section 6) */
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+.share a.win-button {
+  text-decoration: none; /* links styled as buttons */
+}
+/* .win-button sets display, which would override the hidden attribute
+ * and show the Share and Copy link buttons where they can't work. */
+.share [hidden] {
+  display: none;
+}
+.share__status {
+  flex-basis: 100%; /* "Link copied" on its own line */
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Media player (section 6)                                           */
+/* ------------------------------------------------------------------ */
+/* A window holding the YouTube video, with a decorative menu bar and
+ * working controls driven by video.js. Sizes follow the other Windows 95
+ * parts: 22 x 20 title bar buttons, 30px-high push buttons. */
+
+
+/* .player__controls and the fallback link set display, which would
+ * otherwise override the hidden attribute. */
+.player [hidden] {
+  display: none;
+}
+
+/* Three title bar buttons in a row, as in Windows 95: minimise and
+ * maximise touch, close has a small gap. */
+.window__controls {
+  flex: none;
+  display: flex;
+  gap: 0;
+}
+.window__controls > :last-child {
+  margin-left: 2px;
+}
+
+/* Greyed-out glyph: mid grey with a white emboss, the Windows 95 way of
+ * showing something that can't be used. */
+.window__control--disabled svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--win-shade);
+  color: var(--win-shade); /* for the stroked "×" */
+  filter: drop-shadow(1px 1px 0 var(--win-light));
+}
+
+/* Menu bar: plain words, no bevel */
+.player__menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-m);
+  margin: 0;
+  padding: 2px var(--space-xs);
+  list-style: none;
+  font-size: 1.125rem;
+  cursor: default;
+  user-select: none;
+}
+
+/* The screen: black, 16:9, sunken into the window */
+.player__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  box-shadow:
+    inset -1px -1px var(--win-light),
+    inset 1px 1px var(--win-shade);
+}
+
+/* YouTube's iframe fills the screen */
+.player__screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Without JavaScript: a link in the middle of the black screen */
+.player__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--win-light);
+}
+
+.player__controls {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-xs) 4px;
+}
+
+/* Play, pause, stop and the rest, in a row; volume pushed to the right */
+.player__buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Small square push buttons with the same raised bevel as .win-button */
+.player__button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  min-height: 30px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: var(--win-face);
+  color: var(--colour-text);
+  cursor: pointer;
+  box-shadow:
+    inset -1px -1px var(--win-dark),
+    inset 1px 1px var(--win-light),
+    inset -2px -2px var(--win-shade),
+    inset 2px 2px #dfdfdf;
+}
+.player__button svg {
+  fill: currentColor;
+}
+
+/* Pressed: the bevel flips, and the icon nudges down and right */
+.player__button:active,
+.player__mute[aria-pressed="true"] {
+  box-shadow:
+    inset -1px -1px var(--win-light),
+    inset 1px 1px var(--win-dark),
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px var(--win-shade);
+}
+.player__button:active svg {
+  transform: translate(1px, 1px);
+}
+
+/* Muted: hide the sound waves */
+.player__mute[aria-pressed="true"] .player__waves {
+  display: none;
+}
+
+/* Etched vertical line between button groups */
+.player__divider {
+  width: 2px;
+  height: 24px;
+  margin: 0 4px;
+  border-left: 1px solid var(--win-shade);
+  border-right: 1px solid var(--win-light);
+}
+
+.player__mute {
+  margin-left: auto;
+}
+
+/* Sliders (seek and volume), drawn as Windows 95 trackbars: a sunken
+ * groove and a raised rectangular thumb. Browsers need the track and
+ * thumb styled separately for WebKit/Blink and Firefox. */
+.player__range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 30px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.player__seek {
+  width: 100%;
+}
+.player__volume {
+  width: 100px;
+}
+
+.player__range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--win-field);
+  box-shadow:
+    inset 1px 1px var(--win-shade),
+    inset -1px -1px var(--win-light),
+    inset 2px 2px var(--win-dark);
+}
+.player__range::-moz-range-track {
+  height: 4px;
+  background: var(--win-field);
+  box-shadow:
+    inset 1px 1px var(--win-shade),
+    inset -1px -1px var(--win-light),
+    inset 2px 2px var(--win-dark);
+}
+
+.player__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 24px;
+  margin-top: -10px; /* centre the 24px thumb on the 4px track */
+  border: 0;
+  border-radius: 0;
+  background: var(--win-face);
+  box-shadow:
+    inset -1px -1px var(--win-dark),
+    inset 1px 1px var(--win-light),
+    inset -2px -2px var(--win-shade),
+    inset 2px 2px #dfdfdf;
+}
+.player__range::-moz-range-thumb {
+  width: 12px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--win-face);
+  box-shadow:
+    inset -1px -1px var(--win-dark),
+    inset 1px 1px var(--win-light),
+    inset -2px -2px var(--win-shade),
+    inset 2px 2px #dfdfdf;
+}
+
+/* Status strip: black, sunken, white pixel text (21:1) */
+.player__status {
+  margin: 0;
+  padding: 4px var(--space-xs);
+  min-height: 1.4em;
+  background: #000;
+  color: var(--win-light);
+  font-size: 1.125rem;
+  white-space: pre; /* keeps the gap between state and time */
+  box-shadow:
+    inset -1px -1px var(--win-light),
+    inset 1px 1px var(--win-shade),
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px var(--win-dark);
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Progress bars                                                   */
+/* ------------------------------------------------------------------ */
+
+.bar {
+  margin-bottom: var(--space-l);
+}
+
+.bar__label {
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+/* Track and percentage label side by side */
+.bar__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+/* The sunken track. Its bevel (dark top-left edge) marks the bar's extent
+ * against the grey window at 3:1 or more (1.4.11). */
+.bar__track {
+  flex: 1;
+  height: 28px;
+  padding: 4px;
+}
+
+/* The fill is a row of solid purple blocks. ticker.js sets its width to a
+ * whole number of blocks, so it jumps one block at a time, as a Windows
+ * 95 bar did. Purple on white is 14.9:1. */
+.bar__fill {
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--colour-text) 0 var(--bar-block),
+    transparent var(--bar-block) calc(var(--bar-block) + var(--bar-gap))
+  );
+}
+
+/* The small "47%" readout. The progressbar already speaks its own value,
+ * so this is hidden from screen readers in the HTML. */
+.bar__percent {
+  flex: none;
+  min-width: 4ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar__counter {
+  margin: var(--space-xs) 0 0;
+}
+
+.bar__count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. Status lines, payoff                                            */
+/* ------------------------------------------------------------------ */
+
+/* Static status lines: "Loading… 12%" and time remaining */
+.status {
+  margin: 0;
+}
+
+.status-group {
+  border-top: 1px solid var(--win-shade);
+  box-shadow: 0 1px 0 var(--win-light) inset;
+  padding-top: var(--space-s);
+  margin-top: var(--space-s);
+}
+
+/* The payoff: shown once the actual bar completes. No flashing, and no
+ * animation: it simply appears. */
+.payoff {
+  margin-top: var(--space-m);
+  padding: var(--space-s);
+  font-size: 1.125rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. Error log (section 3)                                           */
+/* ------------------------------------------------------------------ */
+
+.errors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: none;
+}
+
+/* Icon on the left, message on the right */
+.error__message {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-m);
+  align-items: start;
+}
+
+/* Red-circle-with-a-cross icon, in Possible pink. Decorative: the window
+ * title says it's an error. */
+.error__icon {
+  width: 40px;
+  height: 40px;
+}
+
+.error__heading {
+  font-family: var(--font-interface);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 0 0 var(--space-xs);
+}
+
+.error__summary {
+  margin: 0;
+}
+
+/* "Details>>": a real <details>/<summary>, so it works without
+ * JavaScript and is keyboard-accessible. The summary is styled as a
+ * Windows 95 button. */
+.error__details {
+  margin-top: var(--space-m);
+}
+
+.error__details > summary {
+  list-style: none; /* hide the default triangle */
+}
+
+.error__details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Swap the arrows when open: "Details>>" becomes "Details<<" */
+.error__details > summary::after {
+  content: '>>';
+  margin-left: 0.25em;
+}
+
+.error__details[open] > summary::after {
+  content: '<<';
+}
+
+/* Pressed look while open */
+.error__details[open] > summary {
+  box-shadow:
+    inset -1px -1px var(--win-light),
+    inset 1px 1px var(--win-dark),
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px var(--win-shade);
+}
+
+/* The details pane: a sunken text area. Poppins here, as it holds the
+ * longer explanation and the pixel font is hard going for paragraphs. */
+.error__more {
+  margin-top: var(--space-s);
+  padding: var(--space-s);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.error__more > :last-child {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* 10. Big figures, photos, credits                                   */
+/* ------------------------------------------------------------------ */
+
+/* Section 2's figures: a grid of large pink numbers with a line each.
+ * The numbers are big enough for the highlight colour. */
+.figures {
+  list-style: none;
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  display: grid;
+  gap: var(--space-l) var(--space-xl);
+}
+
+@media (min-width: 600px) {
+  .figures {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.figure__number {
+  display: block;
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
+  font-weight: var(--weight-black);
+  line-height: 1.1;
+  color: var(--colour-highlight);
+}
+
+.band--dark .figure__number {
+  color: var(--colour-highlight); /* 4.4:1 on purple: large text only */
+}
+
+/* The punchline on the dark band */
+.kicker {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: var(--weight-extra);
+  line-height: 1.2;
+  margin-top: var(--space-xl);
+}
+
+/* Photos: shown whole (CC BY-NC-ND: no edits), never cropped. */
+.photo {
+  margin: 0 0 var(--space-l);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A pair of photos side by side on wide screens */
+.photos {
+  display: grid;
+  gap: var(--space-m);
+}
+
+@media (min-width: 700px) {
+  .photos {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+
+/* Three photos tiled: a large 4:3 photo on the left and two 3:2 photos
+ * stacked on the right, shown uncropped (the licences don't allow
+ * edits), with top and bottom edges lined up.
+ *
+ * For the edges to meet, the left photo's height (3/4 of its width) must
+ * equal the two right photos (2/3 of their width each) plus the gap:
+ *   3/4 L = 4/3 R + gap,   and   L + R + gap = 100%
+ * which gives R = (100% - 7/3 gap) × 9/25. The left column takes the
+ * rest. If the photos change shape, this sum needs redoing. */
+.photos--tiled {
+  --tile-gap: var(--space-m);
+  gap: var(--tile-gap);
+}
+
+.photos--tiled .photo {
+  margin: 0;
+}
+
+@media (min-width: 700px) {
+  .photos--tiled {
+    grid-template-columns: 1fr calc((100% - var(--tile-gap) * 7 / 3) * 9 / 25);
+  }
+
+  /* The large photo spans both rows */
+  .photos--tiled .photo:first-child {
+    grid-row: 1 / span 2;
+  }
+}
+
+/* Footer: magenta band, as on the sibling sites. White text is 6.0:1. */
+.site-footer {
+  background: var(--colour-link);
+  color: var(--colour-background);
+  padding: var(--space-xl) max(var(--space-m), (100% - var(--content-width)) / 2);
+  /* Same size as body text: Climate Visuals' terms say photo credits
+   * must be no smaller than the text around them. */
+  font-size: inherit;
+}
+
+.site-footer a {
+  color: var(--colour-background);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--colour-background);
+}
+
+.site-footer h2 {
+  font-size: 1.25rem;
+  color: var(--colour-background);
+}
+
+/* Source references: small superscript numbers linking to the numbered
+ * list in section 7. line-height: 0 stops them pushing lines apart. No
+ * underline, as is usual for reference numbers; it comes back on hover
+ * and focus so there's a cue beyond colour (WCAG 1.4.1). */
+sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+sup a[href^="#source-"] {
+  text-decoration: none;
+}
+
+sup a[href^="#source-"]:hover,
+sup a[href^="#source-"]:focus-visible {
+  text-decoration: underline;
+}
+
+.credits {
+  margin: 0 0 var(--space-m);
+  padding-left: 1.25em;
+}
+
+/* Possible logo above the footer: centred, 200px wide as on
+ * parklet-plotter */
+.site-logo {
+  display: flex;
+  justify-content: center;
+  /* No top padding: the last section's own bottom padding sets the gap */
+  padding: 0 var(--space-m) var(--space-xl);
+}
+
+/* The section just above the logo gets half the usual space below it
+ * (Duncan, 9 Dec 2026): about 80px to the logo on wide screens, 64px on
+ * phones, instead of about 160px and 130px. */
+.section--last {
+  padding-bottom: var(--space-2xl);
+}
+
+@media (max-width: 600px) {
+  .section--last {
+    padding-bottom: var(--space-xl);
+  }
+}
+
+.site-logo img {
+  display: block;
+  width: 200px;
+  height: auto;
+}
+
+/* Footer links, styled as on parklet-plotter: bold white words in a
+ * centred row. They wrap on narrow screens instead of overflowing. */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs) var(--space-m);
+  margin-top: var(--space-l);
+  padding-top: var(--space-m);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.footer-nav a {
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ */
+/* 11. Reduced motion                                                 */
+/* ------------------------------------------------------------------ */
+
+/* ticker.js redraws less often when reduced motion is on; the bars move
+ * one block at a time either way. This turns off any other transitions
+ * or animations as a safety net. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

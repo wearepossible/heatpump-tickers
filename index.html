@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Tag Manager (container GTM-MRBPQ6D5). No cookie banner for now; see docs/design.md. -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MRBPQ6D5');</script>
+  <!-- End Google Tag Manager -->
+
+  <title>Heat Pump Policy: Still Loading</title>
+  <meta name="description" content="Despite rising energy bills, the British government is way off track in meeting its targets for heat pump installations.">
+
+  <!-- Favicon, from parklet-plotter (a 100 × 100 JPEG despite the .ico name) -->
+  <link rel="icon" href="favicon.ico">
+
+  <!-- Social preview tags. og:image and og:url must be absolute addresses.
+       og.jpg is a 1200 × 630 crop of the progress window on the hill
+       wallpaper (Duncan's screenshot); retake it if the window changes. -->
+  <meta property="og:title" content="Heat Pump Policy: Still Loading">
+  <meta property="og:description" content="Despite rising energy bills, the British government is way off track in meeting its targets for heat pump installations.">
+  <meta property="og:image" content="https://interactive.wearepossible.org/heatpumps/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Windows 95-style window titled Heat Pump Policy, on a green hill, with two progress bars: the rate the government promised at 75 percent, and what's actually happening at 8 percent. Overall progress to target: 12 percent. Estimated time remaining: 32 years.">
+  <meta property="og:url" content="https://interactive.wearepossible.org/heatpumps">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Poppins, as on Possible's other microsites -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800;900&display=swap">
+
+  <!-- The Windows 95-style interface font, self-hosted and embedded in this
+       stylesheet so it also works when the page is opened from disk -->
+  <link rel="stylesheet" href="fonts/win95fa.css">
+
+  <!-- Relative paths throughout: the site is served under a sub-path via interactive_site/_redirects -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- figures.js must load before ticker.js, which reads window.FIGURES -->
+  <script src="figures.js" defer></script>
+  <script src="ticker.js" defer></script>
+  <script src="video.js" defer></script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRBPQ6D5"
+  height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!--
+    Icons, defined once and reused with <use>. Hidden from assistive tech
+    wherever they appear, because they're decorative.
+  -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Error icon: a pink circle with a white cross -->
+    <symbol id="icon-error" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" fill="#ea5688" stroke="#321d49" stroke-width="2"/>
+      <path d="M13 13 L27 27 M27 13 L13 27" stroke="#ffffff" stroke-width="4" stroke-linecap="square"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!--
+    Figures: any element with data-figure="name" has its text filled in by
+    ticker.js from figures.js. The text written here is a fallback for when
+    JavaScript doesn't run, so keep it matching figures.js.
+
+    "Percent" is written as a word everywhere except in the small interface
+    labels (bar readouts, "Loading… 12%"), which keep "%".
+
+    Windows: anything styled as a Windows 95 window uses this pattern:
+      .window > .window__titlebar (title + decorative ×) + .window__body
+  -->
+
+  <main id="main">
+
+    <!-- 1. Still loading (first screen): lands the point on its own.
+         Pale pink "desktop" band with grey windows on it. -->
+    <section class="section section--first band--desktop" aria-labelledby="still-loading-heading">
+      <h1 id="still-loading-heading">Heat Pump Policy: Still Loading</h1>
+
+      <!-- Plain one-sentence summary for anyone who can't see the bars -->
+      <p class="lede">Despite rising energy bills, the British government is way off track in meeting its targets for heat pump installations.</p>
+
+      <!-- The progress window: both bars and the static status lines -->
+      <div class="window">
+        <div class="window__titlebar">
+          <p class="window__title">Heat Pump Policy</p>
+          <span class="window__close" aria-hidden="true">×</span>
+        </div>
+        <div class="window__body">
+          <!--
+            Each bar is a progressbar with a spoken value (aria-valuetext),
+            kept up to date by ticker.js. There's no live region, so changes
+            aren't announced automatically. The small % readout repeats the
+            bar's value visually, so it's hidden from screen readers.
+          -->
+          <div class="bar" id="bar-target">
+            <span class="bar__label" id="bar-target-label">The rate the government promised:</span>
+            <div class="bar__row">
+              <div class="bar__track sunken" role="progressbar"
+                   aria-labelledby="bar-target-label"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                   aria-valuetext="Target pace: 0 heat pumps should have been installed since you arrived">
+                <div class="bar__fill"></div>
+              </div>
+              <span class="bar__percent" aria-hidden="true">0%</span>
+            </div>
+            <p class="bar__counter">Heat pumps that should have been installed since you arrived: <span class="bar__count">0</span></p>
+          </div>
+
+          <div class="bar" id="bar-actual">
+            <span class="bar__label" id="bar-actual-label">What's actually happening</span>
+            <div class="bar__row">
+              <div class="bar__track sunken" role="progressbar"
+                   aria-labelledby="bar-actual-label"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                   aria-valuetext="Actual pace: 0 heat pumps since you arrived">
+                <div class="bar__fill"></div>
+              </div>
+              <span class="bar__percent" aria-hidden="true">0%</span>
+            </div>
+            <p class="bar__counter">Heat pumps actually installed since you arrived: <span class="bar__count">0</span></p>
+          </div>
+
+          <!-- Static: these never move -->
+          <div class="status-group">
+            <p class="status">Overall progress to target: <span data-figure="sharePercent">12%</span></p>
+            <p class="status">Estimated time remaining: <span data-figure="yearsRemaining">32 years</span></p>
+          </div>
+
+          <!-- The payoff: hidden until the actual bar first completes (ticker.js) -->
+          <p class="payoff sunken" id="payoff" hidden>
+            It took the government <span data-figure="actualInterval">10 minutes 8 seconds</span> to install a single heat pump. If things were on track, it would have been <span data-figure="targetPerActualInterval">8</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The promise: shows the target is modest -->
+    <section class="section section--wide" aria-labelledby="promise-heading">
+      <!-- Top-aligned: the text column is much taller than the photo -->
+      <div class="split split--top">
+        <div>
+          <h2 id="promise-heading">The Promise</h2>
+          <p class="lede">At the start of 2026, the government made a promise that it would install 450,000 heat pumps each year by 2030<sup><a href="#source-2" aria-label="Source 2">2</a></sup>. That’s not a hugely impressive pledge - there are about 29 million households in the UK<sup><a href="#source-6" aria-label="Source 6">6</a></sup>, so that’s just one for every 64 homes.</p>
+          <p class="lede">But on the other hand, Britain only managed to install 51,886 heat pumps in 2025<sup><a href="#source-1" aria-label="Source 1">1</a></sup>. So maybe it is kinda ambitious - scaling up to the target means moving nine times faster than we're moving right now.</p>
+          <p class="lede">To make this happen, the government has put serious money behind the pledge. It promised fifteen billion pounds of investment from the public purse, to help bring costs down for households and drive demand<sup><a href="#source-2" aria-label="Source 2">2</a></sup>.</p>
+        </div>
+        <!-- Photo with the four big figures beneath it -->
+        <div>
+          <figure class="photo">
+            <img src="img/web/10186.jpg"
+                 srcset="img/web/10186-800.jpg 800w, img/web/10186.jpg 1600w"
+                 sizes="(min-width: 900px) 36rem, 100vw"
+                 width="1600" height="1067" loading="lazy" decoding="async"
+                 alt="[Alt text: two installers fitting a heat pump in a garden]">
+          </figure>
+          <ul class="figures">
+            <li><span class="figure__number" data-figure="targetPerYear">450,000</span>
+              Annual installations by <span data-figure="targetYear">2030</span></li>
+            <li><span class="figure__number">1 in <span data-figure="homesPerTargetInstall">64</span></span>
+              Homes per year</li>
+            <li><span class="figure__number"><span data-figure="targetMultiple">9</span>×</span>
+              Faster than today</li>
+            <li><span class="figure__number" data-figure="warmHomesPlanFunding">£15bn</span>
+              Government investment</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Why heat pumps cost more to run than they should.
+         An error log: each reason is a Windows 95 error box with a
+         "Details>>" button (native <details>, no JavaScript needed).
+         Light blue band, with a purple heading. -->
+    <section class="section section--wide band--sky" aria-labelledby="bills-heading">
+      <h2 id="bills-heading">Critical errors</h2>
+      <p class="lede">You’ve probably noticed that energy bills in the UK are still rising, and the price cap continues to increase. Why is this happening?</p>
+
+      <div class="split split--top">
+        <ol class="errors">
+          <li class="window error">
+            <div class="window__titlebar">
+              <p class="window__title">ERROR</p>
+              <span class="window__close" aria-hidden="true">×</span>
+            </div>
+            <div class="window__body">
+              <div class="error__message">
+                <svg class="error__icon" aria-hidden="true" focusable="false"><use href="#icon-error"/></svg>
+                <div>
+                  <h3 class="error__heading">Gas sets the price of electricity</h3>
+                  <p class="error__summary">Britain’s wholesale electricity market pays all generators the price of the most expensive unit needed to meet demand, which is almost always a gas plant.</p>
+                </div>
+              </div>
+              <details class="error__details">
+                <summary class="win-button">Details</summary>
+                <div class="error__more sunken">
+                  <p>Even if 99% of demand is met by cheaper low-carbon renewables, the gas plant needed for the last 1% sets the price for all of it. A study found that in 2021, gas set the price of UK electricity <span data-figure="gasSetsPriceShare">98 percent</span> of the time<sup><a href="#source-5" aria-label="Source 5">5</a></sup>. And fossil fuel energy like gas keeps getting more expensive - while renewable energy is getting cheaper. We need to break the link between electricity and gas prices. </p>
+                </div>
+              </details>
+            </div>
+          </li>
+
+          <li class="window error">
+            <div class="window__titlebar">
+              <p class="window__title">ERROR</p>
+              <span class="window__close" aria-hidden="true">×</span>
+            </div>
+            <div class="window__body">
+              <div class="error__message">
+                <svg class="error__icon" aria-hidden="true" focusable="false"><use href="#icon-error"/></svg>
+                <div>
+                  <h3 class="error__heading">Extra charges go on electricity bills, not gas</h3>
+                  <p class="error__summary">Governments over the past couple of decades have lumped the costs of various energy policies onto electricity bills.</p>
+                </div>
+              </div>
+              <details class="error__details">
+                <summary class="win-button">Details</summary>
+                <div class="error__more sunken">
+                  <p>Charging these levies on electricity bills (rather than gas bills or general taxation) means that these costs are borne by electricity consumers only, making cleaner electrical solutions like heat pumps less attractive.</p>
+                  <p>These fees are charged per unit of energy and don't discriminate based on income, meaning that poorer families can end up in significant energy debt, from which they cannot escape.</p>
+                </div>
+              </details>
+            </div>
+          </li>
+
+          <li class="window error">
+            <div class="window__titlebar">
+              <p class="window__title">ERROR</p>
+              <span class="window__close" aria-hidden="true">×</span>
+            </div>
+            <div class="window__body">
+              <div class="error__message">
+                <svg class="error__icon" aria-hidden="true" focusable="false"><use href="#icon-error"/></svg>
+                <div>
+                  <h3 class="error__heading">Infrastructure upgrades have been neglected</h3>
+                  <p class="error__summary">We’re playing catchup on building and maintaining the pipes and wires that carry gas and electricity around the country.</p>
+                </div>
+              </div>
+              <details class="error__details">
+                <summary class="win-button">Details</summary>
+                <div class="error__more sunken">
+                  <p>Most of our new wind energy is generated in Scotland, but most demand is in England. And the cables that run between the two can’t carry all the electricity needed - so sometimes wind farms get paid to switch off and fossil gas plants in the south get paid to switch on. That’s bad for billpayers and bad for the climate.</p> <p>Fixing this means building out the grid, and this also costs money. Investment in new grid infrastructure - both electricity and gas - is ongoing. Oh, and the grid companies were privatised in the 80s, so billpayers are also paying investors about six percent interest on their stake each year too.
+
+</p>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ol>
+
+        <figure class="photo">
+          <img src="img/web/10674.jpg"
+               srcset="img/web/10674-800.jpg 533w, img/web/10674.jpg 1066w"
+               sizes="(min-width: 900px) 36rem, 100vw"
+               width="1066" height="1600" loading="lazy" decoding="async"
+               alt="[Alt text: a man checking his heating system's energy use on a screen]">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. Heat pumps work: answers the doubters -->
+    <section class="section section--wide band--blue" aria-labelledby="work-heading">
+      <h2 id="work-heading">Heat pumps work</h2>
+      <p class="lede">There’s a lot of misinformation around heat pumps. Some parts of the media want you to think your house isn’t suitable for various nonsense reasons. But the truth is that a properly installed and configured heat pump works in almost any house. And when it’s combined with solar power and batteries and so on - which are also covered by the Warm Homes Plan - it can bring your bills down substantially.</p>
+      <p class="lede">Don’t take our word for it. Cold countries like Sweden, Norway and Finland love them. Around <span data-figure="nordicOwnershipShare">40 percent</span> of households have them installed<sup><a href="#source-7" aria-label="Source 7">7</a></sup>, despite the frigid temperatures outside.</p>
+
+      <!-- Three photos: one large on the left, two stacked on the right, with
+           top and bottom edges lined up (see .photos--tiled in style.css).
+           On phones they stack in a single column. -->
+      <div class="photos photos--tiled">
+        <figure class="photo">
+          <img src="img/web/10076.jpg"
+               srcset="img/web/10076-800.jpg 800w, img/web/10076.jpg 1600w"
+               sizes="(min-width: 700px) 64vw, 100vw"
+               width="1600" height="1200" loading="lazy" decoding="async"
+               alt="[Alt text: a family eating in their garden, heat pump beside them]">
+        </figure>
+        <figure class="photo">
+          <img src="img/web/10919.jpg"
+               srcset="img/web/10919-800.jpg 800w, img/web/10919.jpg 1600w"
+               sizes="(min-width: 700px) 36vw, 100vw"
+               width="1600" height="1068" loading="lazy" decoding="async"
+               alt="[Alt text: a couple in their garden, heat pump on the wall behind]">
+        </figure>
+        <figure class="photo">
+          <img src="img/web/10125.jpg"
+               srcset="img/web/10125-800.jpg 800w, img/web/10125.jpg 1600w"
+               sizes="(min-width: 700px) 36vw, 100vw"
+               width="1600" height="1067" loading="lazy" decoding="async"
+               alt="[Alt text: a homeowner and a heat pump engineer talking by the unit]">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. And now the cuts: ties the Budget to the slow bar. Dark band. -->
+    <section class="section section--wide band--dark" aria-labelledby="cuts-heading">
+      <div class="split split--top">
+        <div>
+          <h2 id="cuts-heading">Falling behind</h2>
+          <p class="lede">The government’s commitment to supporting heat pump adoption is waning, with significant cuts to the Warm Homes Plan and the Boiler Upgrade Scheme.</p>
+          <ul class="figures">
+            <li><span class="figure__number" data-figure="warmHomesPlanCut">£1bn</span>
+              At the budget in October 2026, the chancellor cut a billion pounds from the funding for the plan. That’s going to make it harder to meet the targets, not easier<sup><a href="#source-3" aria-label="Source 3">3</a></sup>.</li>
+            <li><span class="figure__number" data-figure="busBudget2027">£400m</span>
+              The Boiler Upgrade Scheme is now capped at £400m per year plus inflation, when it was supposed to rise to <span data-figure="busBudget2029Previous">£709m</span> in 2029<sup><a href="#source-4" aria-label="Source 4">4</a></sup>.</li>
+          </ul>
+          <p class="kicker">This makes the slow bar slower.</p>
+          <p class="lede">We still don't have clarity on how the Warm Homes plan will be delivered, so watering it down is unhelpful at best. It means a reduction in ambition, at a time when we need that ambition the most. It’s also hugely damaging to the goal of encouraging private sector innovation and investment. If the government can’t get behind its own plan, why would anyone else?</p>
+        </div>
+        <figure class="photo">
+          <img src="img/web/10679.jpg"
+               srcset="img/web/10679-800.jpg 800w, img/web/10679.jpg 1600w"
+               sizes="(min-width: 900px) 36rem, 100vw"
+               width="1600" height="1066" loading="lazy" decoding="async"
+               alt="[Alt text: a man at home with a cup of tea, heat pump in the garden behind]">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. Share: the ask -->
+    <section class="section section--wide band--pink" id="share" aria-labelledby="share-heading">
+      <!-- Share column: centred in the section, the same width as the media
+           player below, text left-aligned -->
+      <div class="section-column">
+        <h2 id="share-heading">Speed up progress on heat pumps</h2>
+        <!-- Rewritten live by ticker.js (see "4. Share lede"). -->
+        <!-- Only the #share-lede span is rewritten by ticker.js and used as
+             the share text; "Tell your friends." stays as it is. -->
+        <p class="lede">
+          <span id="share-lede">To hit its target, Britain should be installing a heat pump every
+          <span data-figure="targetIntervalRounded">70</span> seconds.
+          Right now it's managing one every <span data-figure="actualInterval">10 minutes 8 seconds</span>.</span>
+          Tell your friends.
+        </p>
+        <!-- Plain links work without JS. ticker.js ("5. Share buttons") fills in
+             the hrefs with the live text, and shows the two hidden buttons.
+             Bluesky and WhatsApp open in a new window; Email doesn't, as a
+             mailto: link in a new window can leave a blank tab behind. -->
+        <div class="share" id="share-buttons">
+          <button type="button" class="win-button" id="share-native" hidden>Share</button>
+          <button type="button" class="win-button" id="share-copy" hidden>Copy link</button>
+          <a class="win-button" id="share-bluesky" target="_blank" rel="noopener" href="https://bsky.app/intent/compose?text=[Share%20text%20and%20URL]">Bluesky</a>
+          <a class="win-button" id="share-whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=[Share%20text%20and%20URL]">WhatsApp</a>
+          <a class="win-button" id="share-email" href="mailto:?subject=[Email%20subject]&amp;body=[Share%20text%20and%20URL]">Email</a>
+          <!-- Announces "Link copied" to screen readers; visible too -->
+          <p class="share__status" id="share-status" role="status"></p>
+        </div>
+      </div>
+
+      <!-- The video, in a Windows 95-style media player. video.js drives the
+           controls through YouTube's IFrame API. Without JavaScript, or if
+           YouTube doesn't load, the screen keeps a plain link to the video
+           and the controls stay hidden. -->
+      <div class="section-column">
+        <!-- Own id: "share-heading" belongs to the section's main heading above -->
+        <h2 id="watch-heading">Prefer to watch?</h2>
+        <p class="lede" id="video-heading">Heat pumps explained, in the time it takes the government to install one.</p>
+        <div class="window player" id="player" role="group" aria-labelledby="video-heading">
+          <div class="window__titlebar">
+            <p class="window__title">Media Player</p>
+            <!-- Window buttons, greyed out: decorative, they do nothing -->
+            <span class="window__controls" aria-hidden="true">
+              <span class="window__control window__control--disabled"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="4" y="11" width="7" height="2"/></svg></span>
+              <span class="window__control window__control--disabled"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3h10v10H3zM4 6v6h8V6z" fill-rule="evenodd"/></svg></span>
+              <span class="window__control window__control--disabled"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" fill="none"/></svg></span>
+            </span>
+          </div>
+
+          <!-- Menu bar: decorative, not interactive -->
+          <ul class="player__menu" aria-hidden="true">
+            <li>File</li><li>View</li><li>Play</li><li>Navigate</li><li>Favourites</li><li>Help</li>
+          </ul>
+
+          <div class="player__screen">
+            <!-- The one place to set the video: video.js reads the ID from
+                 this link's "v" parameter. Swap it when the real video is up. -->
+            <a class="player__fallback" id="player-link" href="https://www.youtube.com/watch?v=RUsUQ9tRHHQ">Watch the video on YouTube</a>
+            <!-- Replaced by YouTube's player iframe -->
+            <div id="player-video"></div>
+          </div>
+
+          <!-- Shown by video.js once the player is ready -->
+          <div class="player__controls" id="player-controls" hidden>
+            <input type="range" class="player__range player__seek" id="player-seek"
+                   min="0" max="0" step="1" value="0" aria-label="Position in video">
+            <div class="player__buttons">
+              <button type="button" class="player__button" id="player-play" aria-label="Play"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 2l9 6-9 6z"/></svg></button>
+              <button type="button" class="player__button" id="player-pause" aria-label="Pause"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+              <button type="button" class="player__button" id="player-stop" aria-label="Stop"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3h10v10H3z"/></svg></button>
+              <span class="player__divider" aria-hidden="true"></span>
+              <button type="button" class="player__button" id="player-rewind" aria-label="Back 10 seconds"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 3v10L1 8zM15 3v10L8 8z"/></svg></button>
+              <button type="button" class="player__button" id="player-forward" aria-label="Forward 10 seconds"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1 3v10l7-5zM8 3v10l7-5z"/></svg></button>
+              <span class="player__divider" aria-hidden="true"></span>
+              <button type="button" class="player__button player__mute" id="player-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1 6h3l4-4v12l-4-4H1z"/><path class="player__waves" d="M10 5.5a3.5 3.5 0 010 5M12 3.5a6 6 0 010 9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+              <input type="range" class="player__range player__volume" id="player-volume"
+                     min="0" max="100" step="5" value="100" aria-label="Volume">
+            </div>
+            <!-- State and time, like the old status strip. Not a live region:
+                 it changes every second and would talk over the video. -->
+            <p class="player__status" id="player-status">Stopped</p>
+          </div>
+        </div>
+        <p>[Transcript link] [Video share link]</p>
+      </div>
+    </section>
+
+    <!-- 7. How we worked this out: protects against challenge -->
+    <section class="section section--last" aria-labelledby="method-heading">
+      <h2 id="method-heading">Methodology</h2>
+      <p>
+  The installation figures are the government's own: <span data-figure="installsPerYear">51,886</span>
+  heat pumps fitted in existing homes in 2025, up <span data-figure="annualGrowth">7 percent</span>
+  on the year before<sup><a href="#source-1" aria-label="Source 1">1</a></sup>.
+  The target of <span data-figure="targetPerYear">450,000</span> a year by
+  <span data-figure="targetYear">2030</span> comes from the Warm Homes Plan<sup><a href="#source-2" aria-label="Source 2">2</a></sup>,
+  and the cuts to it from the 2026 Budget<sup><a href="#source-3" aria-label="Source 3">3</a></sup>
+  and the Boiler Upgrade Scheme<sup><a href="#source-4" aria-label="Source 4">4</a></sup>.
+  The gas price figure is from a 2023 study<sup><a href="#source-5" aria-label="Source 5">5</a></sup>,
+  household numbers from the ONS<sup><a href="#source-6" aria-label="Source 6">6</a></sup>
+  and the Nordic figure from the World Economic Forum<sup><a href="#source-7" aria-label="Source 7">7</a></sup>.
+  The rest is arithmetic, set out below.
+</p>
+
+      <h3>How we worked out the numbers</h3>
+      <ul>
+        <li>Seconds in a year: 365 × 86,400 = <span data-figure="secondsPerYear">31,536,000</span>.</li>
+        <li>Target pace: <span data-figure="secondsPerYear">31,536,000</span> ÷ <span data-figure="targetPerYear">450,000</span>
+          = <span data-figure="targetIntervalSeconds">70.1</span> seconds per heat pump.</li>
+        <li>Actual pace: <span data-figure="secondsPerYear">31,536,000</span> ÷ <span data-figure="installsPerYear">51,886</span>
+          = <span data-figure="actualIntervalSeconds">607.8</span> seconds, about <span data-figure="actualInterval">10 minutes 8 seconds</span>.</li>
+        <li>Target heat pumps completed in that time: <span data-figure="actualIntervalSeconds">607.8</span> ÷ <span data-figure="targetIntervalSeconds">70.1</span>
+          = <span data-figure="targetMultipleExact">8.7</span>, so <span data-figure="targetPerActualInterval">8</span> full ones.</li>
+        <li>Share of target: <span data-figure="installsPerYear">51,886</span> ÷ <span data-figure="targetPerYear">450,000</span>
+          = <span data-figure="sharePercentExact">11.5 percent</span>, shown as <span data-figure="sharePercentWords">12 percent</span>.</li>
+        <li>Time remaining: the target is <span data-figure="targetMultipleExact">8.7</span> times today's rate. At
+          <span data-figure="annualGrowth">7 percent</span> growth a year that takes about <span data-figure="yearsRemaining">32 years</span>,
+          so the target will be met around <span data-figure="targetReachedYear">2057</span> rather than <span data-figure="targetYear">2030</span> as planned.</li>
+      </ul>
+
+      <h3>Caveats</h3>
+      <ul>
+        <li>The target of 450,000 a year is where the government aims to be by 2030.</li>
+        <li>The installations figure covers certified retrofit installs only. New builds and uncertified installs are left out, so the real pace is a little bit faster.</li>
+        <li>The tickers assume installs are spread evenly across every second of every day of the year. In reality they happen in working hours and vary by season.</li>
+        <li>The projection that the target will be met in 2057 assumes 7 percent growth a year continues unchanged. Further budget cuts could slow it, but better policy could speed it up.</li>
+        <li>The £15bn of funding includes loans and finance, not just grants.</li>
+        <li>Rounding: percentages are rounded to whole numbers, and only full heat pumps are counted (i.e. 8.7 becomes 8).</li>
+      </ul>
+
+      <h3>Sources</h3>
+      <ol>
+        <li id="source-1"><a href="https://www.gov.uk/government/statistics/heat-pump-deployment-statistics-december-2025">DESNZ heat pump statistics, 2025</a></li>
+        <li id="source-2"><a href="https://www.gov.uk/government/publications/warm-homes-plan/warm-homes-plan-html">Warm Homes Plan</a></li>
+        <li id="source-3"><a href="https://www.carbonbrief.org/uk-budget-2026-key-climate-and-energy-announcements">Carbon Brief: Budget 2026</a></li>
+        <li id="source-4"><a href="https://selectra.co.uk/energy/news/boiler-upgrade-scheme-budget-cut-2027-28">Selectra: Heat pump grant budget cut by a third for 2027</a></li>
+        <li id="source-5"><a href="https://pure.iiasa.ac.at/19109">Zakeri et al. (2023)</a></li>
+        <li id="source-6"><a href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025">ONS: Families and households in the UK: 2025</a></li>
+        <li id="source-7"><a href="https://www.weforum.org/videos/heat-pumps-scandinavia">World Economic Forum: Here's how heat pumps became a success story in Scandinavia</a></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- Possible logo, linking to the main site, just above the footer.
+       Taken from parklet-plotter, as on the other sibling sites. -->
+  <div class="site-logo">
+    <a href="https://wearepossible.org" target="_blank" rel="noopener">
+      <img src="logo.png" width="200" height="76" alt="Possible: inspiring climate action">
+    </a>
+  </div>
+
+  <!--
+    Footer with photo credits. Climate Visuals' terms allow credits to sit
+    together in one place. Each credit must be in type no smaller than the
+    page's other text. CC BY-NC-ND 4.0 also needs a link to the licence.
+    Credits are in photo order down the page.
+  -->
+  <footer class="site-footer">
+    <h2>Photo credits</h2>
+    <ul class="credits">
+      <li>Heat pump installers: Katy King / Nesta / Climate Visuals,
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></li>
+      <li>Mobile phone app: Harry Mitchell / Nesta / Climate Visuals,
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></li>
+      <!-- Emli Bendixen's photo isn't under CC BY-NC-ND, so it has no licence link -->
+      <li>Photos in "Heat pumps work" section: Liz Seabrook / Nesta / Climate Visuals, and Sam Bush / Nesta / Climate Visuals, both
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>; and Emli Bendixen / Nesta / Climate Visuals</li>
+      <li>Person reading newspaper: Harry Mitchell / Nesta / Climate Visuals,
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></li>
+    </ul>
+    <!-- Possible's footer links, copied from parklet-plotter -->
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="https://wearepossible.org/careers" target="_blank" rel="noopener">Careers</a>
+      <a href="https://www.wearepossible.org/contact" target="_blank" rel="noopener">Contact</a>
+      <a href="https://www.wearepossible.org/findstuff" target="_blank" rel="noopener">Search</a>
+      <a href="https://www.wearepossible.org/media" target="_blank" rel="noopener">Media</a>
+      <a href="https://www.wearepossible.org/legalcookies" target="_blank" rel="noopener">Legal/Cookies</a>
+    </nav>
+  </footer>
+</body>
+</html>
